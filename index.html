@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>KCET College Predictor 2025 — Dear Junior | @benak.groww</title>
+<meta name="description" content="Free KCET 2025 College Predictor. Find your best college match by rank, category, branch and district. Zero cost. Official KEA data."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0f2545;--navy2:#1a3a5c;--navy3:#2a5a8c;
+  --accent:#f97316;
+  --green:#15803d;--green-bg:#f0fdf4;--green-border:#bbf7d0;
+  --amber:#92400e;--amber-bg:#fffbeb;--amber-border:#fde68a;
+  --blue:#1e40af;--blue-bg:#eff6ff;--blue-border:#bfdbfe;
+  --red:#dc2626;--red-bg:#fef2f2;
+  --txt:#0f172a;--txt2:#475569;--txt3:#94a3b8;
+  --bg:#f1f5f9;--surface:#fff;
+  --border:#e2e8f0;--border2:#cbd5e1;
+  --r:10px;--rl:16px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;font-size:15px;line-height:1.6}
+
+/* ── HEADER ── */
+header{background:var(--navy);height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:0;z-index:50}
+.hlogo{display:flex;align-items:center;gap:8px}
+.hbadge{background:var(--accent);color:#fff;font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px}
+.hname{color:#fff;font-weight:500;font-size:14px}
+.hseries{color:#94a3b8;font-size:12px;margin-left:2px}
+.hkea{font-size:12px;color:#94a3b8}
+.hkea a{color:#93c5fd;text-decoration:none}
+.hkea a:hover{text-decoration:underline}
+
+/* ── HERO ── */
+.hero{background:var(--navy);padding:48px 20px 68px;text-align:center}
+.htag{display:inline-flex;align-items:center;gap:6px;background:rgba(249,115,22,.15);border:1px solid rgba(249,115,22,.3);color:#fb923c;font-size:12px;font-weight:500;padding:4px 14px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(24px,5vw,42px);color:#fff;line-height:1.2;margin-bottom:12px}
+.hero h1 em{color:var(--accent);font-style:italic}
+.hero p{color:#94a3b8;font-size:15px;max-width:460px;margin:0 auto}
+
+/* ── FORM ── */
+.wrap{max-width:700px;margin:0 auto;padding:0 16px}
+.form-float{margin-top:-34px;position:relative;z-index:10;padding-bottom:56px}
+.fcard{background:var(--surface);border-radius:var(--rl);border:1px solid var(--border);padding:26px;box-shadow:0 4px 24px rgba(0,0,0,.07)}
+.ftitle{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:18px;display:flex;align-items:center;gap:7px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.g2{grid-template-columns:1fr}.hero h1{font-size:23px}.fcard{padding:18px}}
+.field{display:flex;flex-direction:column;gap:4px}
+.field.full{grid-column:1/-1}
+label{font-size:11px;font-weight:600;color:var(--txt2);text-transform:uppercase;letter-spacing:.06em}
+input[type=number],select{width:100%;padding:9px 12px;border:1px solid var(--border2);border-radius:var(--r);font-size:14px;font-family:'DM Sans',sans-serif;color:var(--txt);background:var(--surface);outline:none;transition:border .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+input:focus,select:focus{border-color:var(--navy3);box-shadow:0 0 0 3px rgba(42,90,140,.1)}
+.rpreview{font-size:12px;font-weight:500;padding:5px 10px;border-radius:6px;margin-top:3px;display:none}
+.rpreview.show{display:block}
+.rp-elite{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+.rp-strong{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border)}
+.rp-mod{background:var(--bg);color:var(--txt2);border:1px solid var(--border)}
+.pbtn{width:100%;margin-top:18px;padding:13px;background:var(--accent);color:#fff;font-size:15px;font-weight:600;border:none;border-radius:var(--r);cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,transform .1s}
+.pbtn:hover{background:#ea6c0a}
+.pbtn:active{transform:scale(.98)}
+.pbtn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:rot .6s linear infinite;display:none}
+.spin.on{display:block}
+@keyframes rot{to{transform:rotate(360deg)}}
+.errbox{background:var(--red-bg);border:1px solid #fecaca;border-radius:var(--r);padding:10px 14px;font-size:13px;color:var(--red);margin-top:12px;display:none}
+.errbox.on{display:block}
+
+/* ── RESULTS ── */
+.results{display:none;padding-bottom:60px}
+.rh{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px;flex-wrap:wrap;gap:8px}
+.rtitle{font-family:'DM Serif Display',serif;font-size:22px;color:var(--navy)}
+.rcount{background:var(--navy);color:#fff;font-size:12px;padding:4px 12px;border-radius:999px}
+.summary-box{background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:var(--r);padding:12px 16px;font-size:13px;color:var(--amber);margin-bottom:10px;line-height:1.6}
+.disc{background:var(--blue-bg);border:1px solid var(--blue-border);border-radius:var(--r);padding:9px 14px;font-size:12px;color:var(--blue);margin-bottom:18px;display:flex;align-items:flex-start;gap:6px}
+.disc a{color:var(--blue)}
+
+/* ── COLLEGE CARD ── */
+.ccard{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);margin-bottom:12px;overflow:hidden;transition:border-color .15s}
+.ccard:hover{border-color:var(--border2)}
+.ccard.t1{border-left:3px solid var(--green)}
+.ccard.t2{border-left:3px solid var(--accent)}
+.ccard.t3{border-left:3px solid var(--txt3)}
+.ctop{padding:14px 16px 11px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.cinfo{flex:1;min-width:0}
+.cname{font-size:15px;font-weight:600;color:var(--navy);line-height:1.3}
+.cloc{font-size:12px;color:var(--txt3);margin-top:2px}
+.cbadges{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.badge{font-size:11px;font-weight:600;padding:2px 7px;border-radius:4px}
+.b1{background:#dcfce7;color:#15803d}
+.b2{background:#fff7ed;color:#c2410c}
+.b3{background:#f1f5f9;color:#475569}
+.bn{background:#eff6ff;color:#1e40af}
+.bt{background:#faf5ff;color:#6b21a8}
+.mring{width:52px;height:52px;border-radius:50%;border:2.5px solid;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+.mr-s{border-color:var(--green);color:var(--green)}
+.mr-g{border-color:#d97706;color:#d97706}
+.mr-x{border-color:var(--txt3);color:var(--txt2)}
+.mrscore{font-size:13px;font-weight:700;line-height:1}
+.mrlabel{font-size:9px;margin-top:1px;opacity:.8}
+.cstats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1px solid var(--border)}
+@media(max-width:460px){.cstats{grid-template-columns:repeat(2,1fr)}}
+.stat{padding:10px;text-align:center;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.sv{font-size:13px;font-weight:600;color:var(--navy)}
+.sl{font-size:10px;color:var(--txt3);margin-top:1px}
+.cabout{padding:9px 16px;border-top:1px solid var(--border);font-size:12px;color:var(--txt2);line-height:1.5;font-style:italic}
+.cfoot{padding:10px 16px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.bpills{display:flex;flex-wrap:wrap;gap:4px}
+.bp{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--txt2);border:1px solid var(--border)}
+.bp.hit{background:var(--green-bg);color:var(--green);border-color:var(--green-border)}
+.cbtns{display:flex;gap:6px}
+.lbtn{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;font-size:11px;font-weight:600;border-radius:7px;border:1px solid;text-decoration:none;font-family:'DM Sans',sans-serif;cursor:pointer;transition:opacity .15s;white-space:nowrap}
+.lbtn:hover{opacity:.75}
+.lb-web{background:var(--navy);color:#fff;border-color:var(--navy)}
+.lb-kea{background:transparent;color:var(--navy3);border-color:var(--border2)}
+
+/* ── EMPTY ── */
+.empty{text-align:center;padding:44px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--rl)}
+.empty p{font-size:14px;color:var(--txt2);margin-top:8px}
+
+/* ── TIPS ── */
+.tips{padding:36px 0 20px}
+.tips-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:520px){.tips-grid{grid-template-columns:1fr}}
+.tip{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px}
+.tip-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;font-size:14px}
+.tip-title{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:3px}
+.tip-text{font-size:12px;color:var(--txt2);line-height:1.5}
+.tip-text a{color:var(--navy3)}
+
+/* ── FOOTER ── */
+footer{background:var(--navy);padding:22px;text-align:center;color:#64748b;font-size:12px;margin-top:20px}
+footer strong{color:var(--accent)}
+footer a{color:#93c5fd;text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* ── FADE IN ── */
+.fade{animation:fade .3s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="hlogo">
+    <span class="hbadge">KCET 2025</span>
+    <span class="hname">College Predictor</span>
+    <span class="hseries">— Dear Junior · @benak.groww</span>
+  </div>
+  <div class="hkea">KEA: <a href="https://kea.kar.nic.in" target="_blank">kea.kar.nic.in ↗</a></div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="htag">✦ KCET to KAMPUS — @benak.groww</div>
+  <h1>Find your <em>perfect college</em><br/>based on your rank</h1>
+  <p>Zero cost. No sign-up. Powered by official KEA cutoff data.</p>
+</div>
+
+<!-- FORM -->
+<div class="wrap">
+  <div class="form-float">
+    <div class="fcard">
+      <div class="ftitle">🎯 Enter your details</div>
+      <div class="g2">
+
+        <div class="field full">
+          <label>Your KCET Rank</label>
+          <input type="number" id="rank" placeholder="e.g. 8500" min="1" max="200000"/>
+          <div id="rp" class="rpreview"></div>
+        </div>
+
+        <div class="field">
+          <label>Category</label>
+          <select id="cat">
+            <option value="GM">General Merit (GM / 1G)</option>
+            <option value="2A">OBC — 2A</option>
+            <option value="2B">OBC — 2B</option>
+            <option value="3A">OBC — 3A</option>
+            <option value="3B">OBC — 3B</option>
+            <option value="SC">Scheduled Caste (SC)</option>
+            <option value="ST">Scheduled Tribe (ST)</option>
+            <option value="EWS">EWS</option>
+            <option value="Rural">Rural Reservation</option>
+            <option value="HK">Hyderabad-Karnataka (HK)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Branch Preference</label>
+          <select id="branch">
+            <option value="">Any branch</option>
+            <option value="CSE">Computer Science (CSE)</option>
+            <option value="AIML">AI & Machine Learning</option>
+            <option value="DS">Data Science</option>
+            <option value="ISE">Information Science (ISE)</option>
+            <option value="ECE">Electronics & Communication</option>
+            <option value="EEE">Electrical Engineering</option>
+            <option value="Mechanical">Mechanical Engineering</option>
+            <option value="Civil">Civil Engineering</option>
+            <option value="Aerospace">Aerospace Engineering</option>
+            <option value="Biotech">Biotechnology</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Preferred Location</label>
+          <select id="loc">
+            <option value="">Any location</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Mysore">Mysore</option>
+            <option value="Mangalore">Mangalore</option>
+            <option value="Hubli">Hubli / Dharwad</option>
+            <option value="Tumkur">Tumkur</option>
+            <option value="Belgaum">Belgaum</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>College Type</label>
+          <select id="ctype">
+            <option value="">Any type</option>
+            <option value="Government">Government</option>
+            <option value="Aided">Aided</option>
+            <option value="Autonomous">Autonomous / Deemed</option>
+            <option value="Private">Private</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Min NAAC Grade</label>
+          <select id="naac">
+            <option value="">Any grade</option>
+            <option value="A++">A++ only</option>
+            <option value="A+">A+ and above</option>
+            <option value="A">A and above</option>
+            <option value="B+">B+ and above</option>
+          </select>
+        </div>
+
+      </div>
+      <button class="pbtn" id="pbtn" onclick="go()">
+        <span id="btxt">🔍 Find My Colleges</span>
+        <div class="spin" id="spin"></div>
+      </button>
+      <div class="errbox" id="err"></div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="results" id="results">
+    <div class="rh">
+      <div class="rtitle">Your college matches</div>
+      <div class="rcount" id="rcount">0 found</div>
+    </div>
+    <div class="summary-box" id="summary"></div>
+    <div class="disc">
+      ⚠️ Always verify cutoffs at <a href="https://kea.kar.nic.in" target="_blank">kea.kar.nic.in</a> before finalising. This tool uses 2024–25 final round data. Actual cutoffs vary each year.
+    </div>
+    <div id="cards"></div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="tips">
+    <div class="tips-grid">
+      <div class="tip">
+        <div class="tip-icon" style="background:#dcfce7">✓</div>
+        <div class="tip-title">Use Final Round data</div>
+        <div class="tip-text">Extended Round 3 cutoffs are most realistic. Round 1 is much stricter — don't panic if Round 1 cutoff seems out of reach.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon" style="background:#fff7ed">🎁</div>
+        <div class="tip-title">Category advantage</div>
+        <div class="tip-text">SC/ST students get 5–10× rank relaxation. OBC 2–4×. If you're in a reserved category, you can target much better colleges.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon" style="background:#eff6ff">📋</div>
+        <div class="tip-title">Verify with KEA</div>
+        <div class="tip-text">Cross-check all options at <a href="https://kea.kar.nic.in" target="_blank">kea.kar.nic.in</a> before submitting choices. Official is always final.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Dear Junior — KCET to KAMPUS</strong> &nbsp;·&nbsp; @benak.groww<br/>
+  Data from <a href="https://kea.kar.nic.in" target="_blank">KEA Official Website</a> &nbsp;·&nbsp;
+  No API. No cost. No sign-up. Just data. &nbsp;·&nbsp;
+  For guidance only — always verify officially.
+</footer>
+
+<script>
+/* ── DATA is loaded from colleges.json in same folder ── */
+const NAAC_RANK = {"A++":6,"A+":5,"A":4,"B++":3,"B+":2,"B":1};
+const NAAC_MIN  = {"A++":6,"A+":5,"A":4,"B+":2};
+const CAT_LABEL = {GM:"General Merit","2A":"OBC 2A","2B":"OBC 2B","3A":"OBC 3A","3B":"OBC 3B",SC:"Scheduled Caste",ST:"Scheduled Tribe",EWS:"EWS",Rural:"Rural",HK:"Hyderabad-Karnataka"};
+
+let DB = null;
+
+/* Load data once on page load */
+async function loadData(){
+  if(DB) return DB;
+  const r = await fetch('colleges.json');
+  const j = await r.json();
+  DB = j.colleges;
+  return DB;
+}
+loadData(); /* preload */
+
+/* Rank preview */
+document.getElementById('rank').addEventListener('input', function(){
+  const r = parseInt(this.value), el = document.getElementById('rp');
+  if(!r || r<1){ el.className='rpreview'; return; }
+  let msg, cls;
+  if(r<=5000)       {msg='🏆 Elite range — top tier colleges possible';   cls='rp-elite';}
+  else if(r<=15000) {msg='✨ Strong range — solid tier-1 & 2 options';     cls='rp-strong';}
+  else if(r<=40000) {msg='📌 Moderate range — good tier-2 colleges';       cls='rp-mod';}
+  else if(r<=80000) {msg='📌 Tier-3 & some tier-2 colleges available';     cls='rp-mod';}
+  else              {msg='📌 Good options available in private colleges';   cls='rp-mod';}
+  el.textContent=msg; el.className='rpreview show '+cls;
+});
+
+/* ── SCORE FUNCTION ── */
+function score(college, rank, cat, branch){
+  const cut = college.cutoffs[cat];
+  if(!cut) return 0;
+  const {opening, closing} = cut;
+
+  /* Out of range entirely */
+  if(rank > closing * 1.35) return 0;
+
+  let s = 0;
+  if(rank <= opening)                          s = 98;       /* better than opening */
+  else if(rank <= closing)                     s = Math.round(75 + 23 * (closing - rank) / (closing - opening + 1));
+  else                                         s = Math.round(75 * (1 - (rank - closing) / (closing * 0.35)));
+
+  /* Branch bonus */
+  if(branch && college.branches.includes(branch)) s += 3;
+  /* Tier bonus */
+  if(college.tier === 1) s += 2;
+
+  return Math.max(0, Math.min(100, Math.round(s)));
+}
+
+function label(s){ return s>=80?'Strong': s>=55?'Good': 'Stretch'; }
+function matchCls(s){ return s>=80?'mr-s': s>=55?'mr-g': 'mr-x'; }
+function tierCls(t){ return t===1?'t1': t===2?'t2': 't3'; }
+function tierBadge(t){ return t===1?'<span class="badge b1">Tier 1</span>': t===2?'<span class="badge b2">Tier 2</span>': '<span class="badge b3">Tier 3</span>'; }
+
+/* ── SUMMARY TEXT (pure JS, no AI) ── */
+function makeSummary(rank, cat, branch, matched){
+  const catLabel = CAT_LABEL[cat]||cat;
+  const branchStr = branch? `for ${branch}`: '';
+  const strong = matched.filter(c=>c._score>=80).length;
+  const total = matched.length;
+
+  if(total===0) return `No colleges found for Rank ${rank.toLocaleString()} (${catLabel})${branchStr} with current filters. Try removing some filters.`;
+
+  const topCollege = matched[0];
+  let tip = '';
+  if(rank<=5000)       tip = 'You are in the elite range — aim for top-tier colleges confidently.';
+  else if(rank<=15000) tip = 'Good rank — you have solid tier-1 and tier-2 options.';
+  else if(rank<=40000) tip = 'Consider tier-2 colleges — many have excellent placements.';
+  else if(rank<=80000) tip = 'Focus on college reputation and placement record over brand.';
+  else                 tip = 'Participate in all rounds, especially the Extended Round for more options.';
+
+  return `📊 Rank ${rank.toLocaleString()} · ${catLabel}${branch?' · '+branch:''} — ${strong} strong match${strong!==1?'es':''} out of ${total} colleges. Top match: <strong>${topCollege.name}</strong>. ${tip}`;
+}
+
+/* ── RENDER ── */
+function renderCard(c, branch, idx){
+  const cut = c._cut;
+  const tc = tierCls(c.tier);
+  const mc = matchCls(c._score);
+  const lbl = label(c._score);
+  const pills = c.branches.slice(0,6).map(b=>`<span class="bp${b===branch?' hit':''}">${b}</span>`).join('');
+
+  return `
+  <div class="ccard ${tc} fade" style="animation-delay:${idx*0.04}s">
+    <div class="ctop">
+      <div class="cinfo">
+        <div class="cname">${c.name}</div>
+        <div class="cloc">📍 ${c.location}</div>
+        <div class="cbadges">
+          ${tierBadge(c.tier)}
+          <span class="badge bn">NAAC ${c.naac}</span>
+          <span class="badge bt">${c.type}</span>
+        </div>
+      </div>
+      <div class="mring ${mc}">
+        <span class="mrscore">${c._score}%</span>
+        <span class="mrlabel">${lbl}</span>
+      </div>
+    </div>
+
+    <div class="cstats">
+      <div class="stat"><div class="sv">${cut.opening.toLocaleString()}</div><div class="sl">Opening rank</div></div>
+      <div class="stat"><div class="sv">${cut.closing.toLocaleString()}</div><div class="sl">Closing rank</div></div>
+      <div class="stat"><div class="sv">${c.placement_pct}%</div><div class="sl">Placements</div></div>
+      <div class="stat"><div class="sv">${c.avg_package}</div><div class="sl">Avg package</div></div>
+    </div>
+
+    <div class="cabout">💬 ${c.about}</div>
+
+    <div class="cfoot">
+      <div class="bpills">${pills}</div>
+      <div class="cbtns">
+        <a class="lbtn lb-kea" href="https://cetonline.karnataka.gov.in/kea/" target="_blank" rel="noopener">📋 KEA Cutoff</a>
+        <a class="lbtn lb-web" href="${c.website}" target="_blank" rel="noopener">🌐 Website</a>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ── MAIN PREDICT ── */
+async function go(){
+  const rank   = parseInt(document.getElementById('rank').value);
+  const cat    = document.getElementById('cat').value;
+  const branch = document.getElementById('branch').value;
+  const loc    = document.getElementById('loc').value;
+  const ctype  = document.getElementById('ctype').value;
+  const naac   = document.getElementById('naac').value;
+  const errEl  = document.getElementById('err');
+
+  errEl.className='errbox';
+
+  if(!rank || rank<1){
+    errEl.textContent='Please enter your KCET rank to get predictions.';
+    errEl.className='errbox on';
+    document.getElementById('rank').focus();
+    return;
+  }
+
+  /* Loading state */
+  const btn = document.getElementById('pbtn');
+  btn.disabled = true;
+  document.getElementById('spin').className='spin on';
+  document.getElementById('btxt').textContent='Finding colleges...';
+
+  try{
+    const colleges = await loadData();
+    const minNaac  = NAAC_MIN[naac] || 0;
+
+    const matched = colleges
+      .filter(c=>{
+        if(loc && c.location !== loc) return false;
+        if(ctype && c.type !== ctype) return false;
+        if(branch && !c.branches.includes(branch)) return false;
+        if(minNaac && (NAAC_RANK[c.naac]||0) < minNaac) return false;
+        const s = score(c, rank, cat, branch);
+        return s > 0;
+      })
+      .map(c=>({
+        ...c,
+        _score: score(c, rank, cat, branch),
+        _cut:   c.cutoffs[cat] || {opening:0, closing:0}
+      }))
+      .sort((a,b)=> b._score - a._score || a.tier - b.tier);
+
+    /* Render */
+    const resultsEl = document.getElementById('results');
+    document.getElementById('rcount').textContent = `${matched.length} found`;
+    document.getElementById('summary').innerHTML  = makeSummary(rank, cat, branch, matched);
+    const cardsEl = document.getElementById('cards');
+
+    if(matched.length === 0){
+      cardsEl.innerHTML = `<div class="empty">
+        <div style="font-size:32px;margin-bottom:10px">🔍</div>
+        <strong>No colleges found</strong>
+        <p>Try removing filters like location, type, or NAAC grade to see more options.</p>
+      </div>`;
+    } else {
+      cardsEl.innerHTML = matched.map((c,i)=> renderCard(c, branch, i)).join('');
+    }
+
+    resultsEl.style.display = 'block';
+    resultsEl.scrollIntoView({behavior:'smooth', block:'start'});
+
+  } catch(e) {
+    errEl.textContent = 'Failed to load college data. Make sure colleges.json is in the same folder as this file.';
+    errEl.className = 'errbox on';
+  }
+
+  btn.disabled = false;
+  document.getElementById('spin').className='spin';
+  document.getElementById('btxt').textContent='🔍 Find My Colleges';
+}
+
+document.addEventListener('keydown', e=>{ if(e.key==='Enter') go(); });
+</script>
+</body>
+</html>
